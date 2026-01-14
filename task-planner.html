@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Планировщик задач</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .task-planner {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .planner-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .planner-title {
+            font-size: 2.5em;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .add-task-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .add-task-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .filters-section {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 250px;
+            padding: 10px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            cursor: pointer;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 20px;
+        }
+
+        .task-column {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        .column-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .column-icon {
+            font-size: 24px;
+            margin-right: 10px;
+        }
+
+        .column-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .column-count {
+            background: #667eea;
+            color: white;
+            border-radius: 12px;
+            padding: 2px 8px;
+            font-size: 12px;
+            margin-left: auto;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: move;
+        }
+
+        .task-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .task-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0;
+            flex: 1;
+        }
+
+        .task-priority {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        .priority-high { background: #fee; color: #d63031; }
+        .priority-medium { background: #ffeaa7; color: #d63031; }
+        .priority-low { background: #d4edda; color: #155724; }
+
+        .task-description {
+            color: #6c757d;
+            font-size: 14px;
+            margin-bottom: 10px;
+            line-height: 1.4;
+        }
+
+        .task-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: #adb5bd;
+        }
+
+        .task-date {
+            font-size: 11px;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .task-btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .btn-edit { background: #17a2b8; color: white; }
+        .btn-delete { background: #dc3545; color: white; }
+        .btn-move { background: #28a745; color: white; }
+
+        .task-btn:hover {
+            opacity: 0.8;
+            transform: translateY(-1px);
+        }
+
+        .empty-column {
+            text-align: center;
+            color: #adb5bd;
+            font-style: italic;
+            padding: 40px 20px;
+        }
+
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            width: 90%;
+            max-width: 500px;
+            margin: 50px auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            margin-bottom: 20px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            color: #2c3e50;
+            margin: 0;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        .form-input, .form-textarea, .form-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e1e8ed;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-input:focus, .form-textarea:focus, .form-select:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .form-textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 25px;
+        }
+
+        .btn-cancel {
+            background: #6c757d;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .btn-save {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #adb5bd;
+        }
+
+        .close:hover {
+            color: #495057;
+        }
+
+        /* Statistics */
+        .stats-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.07);
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 14px;
+            margin: 0;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .planner-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .filters-section {
+                flex-direction: column;
+            }
+
+            .search-input {
+                min-width: auto;
+            }
+
+            .modal-content {
+                margin: 20px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="0YIgNUo0NS.png" alt="Логотип" class="logo">
+                <div class="title-container">
+                    <h1>Планировщик задач</h1>
+                    <p>Организуйте свою работу эффективно</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="task-planner">
+            <div class="planner-header">
+                <h1 class="planner-title">📋 Мои задачи</h1>
+                <button class="add-task-btn" onclick="taskPlanner.showAddTaskModal()">
+                    ➕ Добавить задачу
+                </button>
+            </div>
+
+            <!-- Statistics -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTasks">0</div>
+                    <p class="stat-label">Всего задач</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingTasks">0</div>
+                    <p class="stat-label">В ожидании</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="inProgressTasks">0</div>
+                    <p class="stat-label">В работе</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completedTasks">0</div>
+                    <p class="stat-label">Выполнено</p>
+                </div>
+            </div>
+
+            <!-- Filters -->
+            <div class="filters-section">
+                <input type="text" class="search-input" placeholder="🔍 Поиск задач..." oninput="taskPlanner.filterTasks(this.value)">
+                <select class="filter-select" onchange="taskPlanner.filterByStatus(this.value)">
+                    <option value="all">Все статусы</option>
+                    <option value="pending">В ожидании</option>
+                    <option value="in-progress">В работе</option>
+                    <option value="completed">Выполнено</option>
+                </select>
+                <select class="filter-select" onchange="taskPlanner.filterByPriority(this.value)">
+                    <option value="all">Все приоритеты</option>
+                    <option value="high">Высокий</option>
+                    <option value="medium">Средний</option>
+                    <option value="low">Низкий</option>
+                </select>
+            </div>
+
+            <!-- Tasks Grid -->
+            <div class="tasks-grid">
+                <div class="task-column">
+                    <div class="column-header">
+                        <span class="column-icon">⏳</span>
+                        <h3 class="column-title">В ожидании</h3>
+                        <span class="column-count" id="pendingCount">0</span>
+                    </div>
+                    <div id="pendingTasksList" class="tasks-list">
+                        <div class="empty-column">Нет задач в ожидании</div>
+                    </div>
+                </div>
+
+                <div class="task-column">
+                    <div class="column-header">
+                        <span class="column-icon">⚡</span>
+                        <h3 class="column-title">В работе</h3>
+                        <span class="column-count" id="inProgressCount">0</span>
+                    </div>
+                    <div id="inProgressTasksList" class="tasks-list">
+                        <div class="empty-column">Нет задач в работе</div>
+                    </div>
+                </div>
+
+                <div class="task-column">
+                    <div class="column-header">
+                        <span class="column-icon">✅</span>
+                        <h3 class="column-title">Выполнено</h3>
+                        <span class="column-count" id="completedCount">0</span>
+                    </div>
+                    <div id="completedTasksList" class="tasks-list">
+                        <div class="empty-column">Нет выполненных задач</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Add/Edit Task Modal -->
+        <div id="taskModal" class="modal">
+            <div class="modal-content">
+                <span class="close" onclick="taskPlanner.hideModal()">&times;</span>
+                <div class="modal-header">
+                    <h2 id="modalTitle" class="modal-title">Добавить задачу</h2>
+                </div>
+                <form id="taskForm">
+                    <div class="form-group">
+                        <label class="form-label" for="taskTitle">Название задачи *</label>
+                        <input type="text" id="taskTitle" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="taskDescription">Описание</label>
+                        <textarea id="taskDescription" class="form-textarea" placeholder="Подробное описание задачи..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="taskPriority">Приоритет</label>
+                        <select id="taskPriority" class="form-select">
+                            <option value="low">Низкий</option>
+                            <option value="medium" selected>Средний</option>
+                            <option value="high">Высокий</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="taskDueDate">Срок выполнения</label>
+                        <input type="date" id="taskDueDate" class="form-input">
+                    </div>
+
+                    <div class="modal-actions">
+                        <button type="button" class="btn-cancel" onclick="taskPlanner.hideModal()">Отмена</button>
+                        <button type="submit" class="btn-save">Сохранить</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2026 Планировщик задач | Управляйте своими задачами эффективно</p>
+        </footer>
+    </div>
+
+    <script src="task-planner.js"></script>
+</body>
+</html>

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Демо планировщика задач</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .demo-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .demo-header {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+        }
+
+        .demo-title {
+            font-size: 3em;
+            margin: 0 0 10px 0;
+            font-weight: 300;
+        }
+
+        .demo-subtitle {
+            font-size: 1.2em;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        .demo-content {
+            padding: 40px 30px;
+        }
+
+        .demo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border-color: #667eea;
+        }
+
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .feature-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: #2c3e50;
+            margin: 0 0 10px 0;
+        }
+
+        .feature-description {
+            color: #6c757d;
+            margin: 0;
+        }
+
+        .demo-actions {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .demo-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 0 10px 10px 0;
+        }
+
+        .demo-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .demo-btn.secondary {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+        }
+
+        .demo-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 1em;
+            margin: 0;
+        }
+
+        .demo-footer {
+            background: #f8f9fa;
+            padding: 30px;
+            text-align: center;
+            border-top: 1px solid #e9ecef;
+        }
+
+        .demo-footer p {
+            color: #6c757d;
+            margin: 0;
+            font-size: 1.1em;
+        }
+
+        @media (max-width: 768px) {
+            .demo-title {
+                font-size: 2em;
+            }
+
+            .demo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .demo-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .demo-btn {
+                display: block;
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="demo-container">
+        <header class="demo-header">
+            <h1 class="demo-title">📋 Планировщик задач</h1>
+            <p class="demo-subtitle">Современное приложение для управления задачами</p>
+        </header>
+
+        <main class="demo-content">
+            <div class="demo-stats">
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <p class="stat-label">Задач можно создать</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <p class="stat-label">Статуса задач</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <p class="stat-label">Уровня приоритета</p>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <p class="stat-label">Серверов нужно</p>
+                </div>
+            </div>
+
+            <div class="demo-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3 class="feature-title">Создание задач</h3>
+                    <p class="feature-description">Легко добавляйте новые задачи с описанием, приоритетом и сроком выполнения</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">Приоритеты</h3>
+                    <p class="feature-description">Устанавливайте высокий, средний или низкий приоритет для каждой задачи</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3 class="feature-title">Статусы</h3>
+                    <p class="feature-description">Отслеживайте прогресс: В ожидании → В работе → Выполнено</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3 class="feature-title">Поиск и фильтры</h3>
+                    <p class="feature-description">Быстро находите нужные задачи по названию, статусу или приоритету</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🖱️</div>
+                    <h3 class="feature-title">Drag & Drop</h3>
+                    <p class="feature-description">Перетаскивайте задачи между колонками для изменения статуса</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💾</div>
+                    <h3 class="feature-title">Локальное хранение</h3>
+                    <p class="feature-description">Все данные сохраняются в браузере, не нужно регистрации</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📱</div>
+                    <h3 class="feature-title">Адаптивный дизайн</h3>
+                    <p class="feature-description">Работает на компьютерах, планшетах и смартфонах</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🚀</div>
+                    <h3 class="feature-title">Быстрый старт</h3>
+                    <p class="feature-description">Начинайте работать сразу, без установки и настройки</p>
+                </div>
+            </div>
+
+            <div class="demo-actions">
+                <a href="task-planner.html" class="demo-btn">🚀 Открыть планировщик задач</a>
+                <a href="https://github.com/IZUONIMI/convertfail" class="demo-btn secondary">📖 Исходный код на GitHub</a>
+            </div>
+
+            <div class="demo-actions">
+                <a href="TASK_PLANNER_README.md" class="demo-btn secondary" target="_blank">📋 Документация</a>
+            </div>
+        </main>
+
+        <footer class="demo-footer">
+            <p>© 2026 Планировщик задач | Создано для эффективного управления задачами</p>
+        </footer>
+    </div>
+</body>
+</html>
